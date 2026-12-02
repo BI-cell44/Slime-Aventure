@@ -12,7 +12,7 @@ Steve, Chevalier, Ninja, Archère, Barbare, Voleuse, Robot et Mage, chacun avec 
 
 ## Aventure
 
-Chaque monde cache l’entrée d’un donjon aux salles piégées (pics, salle qui se referme, barre de feu, tourelles) avec le boss au bout. Chaque boss vaincu donne une gemme ; avec quatre gemmes, une clé ouvre la porte du château sombre.
+Chaque monde cache l’entrée d’un donjon, scellée tant qu’il reste des monstres dans le monde. Chaque donjon a son propre plan et ses propres pièges (pics, scies, dalles de lave ou de poison, éboulements, barre de feu, tourelles, salle qui se referme), avec le boss au bout. Chaque boss vaincu donne une gemme ; avec quatre gemmes, une clé ouvre la porte du château sombre.
 
 ## Modes
 
