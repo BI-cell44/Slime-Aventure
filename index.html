@@ -29,8 +29,11 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 #cineT.story{top:auto;bottom:15vh}#cineT.story #ct1{font-size:clamp(22px,4vw,34px)}#cineT.story #ct2{font-size:clamp(17px,3vw,26px)}
 #cskip{position:fixed;right:16px;bottom:calc(11vh + 10px);z-index:7;font:800 13px 'Nunito',sans-serif;color:#fff;opacity:0;pointer-events:none;transition:opacity .4s}body.cine #cskip{opacity:.75}
 body.cine #hpb,body.cine #hud,body.cine #mm,body.cine #joy,body.cine #btns,body.cine #pwb,body.cine #pst,body.cine #bw,body.cine #msg,body.cine #nxt,body.cine #cam,body.cine #pau,body.cine #rel{visibility:hidden}
+#cred{position:fixed;left:0;right:0;top:11vh;bottom:11vh;overflow:hidden;z-index:7;pointer-events:none;display:none;background:linear-gradient(rgba(10,6,20,.55),rgba(10,6,20,.35))}body.cr #cred{display:block}
+#credI{position:absolute;left:0;right:0;text-align:center;color:#fff;font:800 clamp(15px,2.4vw,20px)/1.6 'Nunito',sans-serif;text-shadow:0 2px 0 #000}#credI h2{font:400 clamp(30px,6vw,56px)/1.1 'Luckiest Guy',sans-serif;color:#ffd23a;-webkit-text-stroke:2px #111;paint-order:stroke fill;text-shadow:0 5px 0 #111;margin:0 0 30px}
+#credI h3{font:400 clamp(18px,3vw,26px) 'Luckiest Guy',sans-serif;color:#5fd0ff;margin:34px 0 6px;letter-spacing:1px}#credI .fin{font:400 clamp(44px,10vw,96px) 'Luckiest Guy',sans-serif;color:#ff6a3a;-webkit-text-stroke:3px #111;paint-order:stroke fill;text-shadow:0 6px 0 #111;margin-top:60px}
 </style></head><body>
-<div id="tl"><div id="hpb"></div><div id="hud"></div><canvas id="mm" width="120" height="120"></canvas></div><div id="pst"></div><div id="bw"><div id="bn"></div><div id="bb"></div></div><div id="msg"></div><div id="loot"></div><div id="rel"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div><div id="cineT"><div id="ct1"></div><div id="ct2"></div></div><div id="cskip">Touche pour passer ▸</div>
+<div id="tl"><div id="hpb"></div><div id="hud"></div><canvas id="mm" width="120" height="120"></canvas></div><div id="pst"></div><div id="bw"><div id="bn"></div><div id="bb"></div></div><div id="msg"></div><div id="cred"><div id="credI"></div></div><div id="loot"></div><div id="rel"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div><div id="cineT"><div id="ct1"></div><div id="ct2"></div></div><div id="cskip">Touche pour passer ▸</div>
 <div id="joy"><div id="kn"></div></div>
 <div id="btns"><button class="b" data-k="shop">🛒</button><button class="b" data-k="bow">🏹</button><button class="b" data-k="blk">🧱</button><button class="b" id="furB" data-k="fur">💢</button><button class="b" data-k="roll">💨</button><button class="b" data-k="jmp">↑</button><button class="b" data-k="atk">⚔</button></div>
 <div id="pwb"></div><button class="b" id="nxt" data-k="nxt">🟫</button><button class="b" id="cam" data-k="cam">👁</button><button class="b" id="snd" data-k="snd">🔊</button><button class="b" id="pau" data-k="pau">⏸</button><div id="ov"><div class="card"><h1 id="ot">Cube’s Fight 3D</h1><p id="op">Un monde de blocs, des slimes colorés avec leurs pouvoirs, un boss géant par niveau. Bats le boss pour ouvrir la porte !<br>Déplacement : ZQSD / WASD / flèches ou joystick · Saut : Espace · Épée : J, K ou ⚔</p><div id="lst"></div><button id="ob">Jouer</button></div></div>
@@ -283,6 +286,23 @@ function addSlime(type,x,z,b){const g=mkSlime(type,b);g.position.set(x,0,z);worl
  const hp=(b?LV[lv].boss.hp:HP[type])*NGM(),m={g,type,boss:b,sz:b?3:1,x,z,y:0,vy:0,vx:0,vz:0,hp,max:hp,st:{burn:0,poison:0,slow:0},wait:Math.random()*1.5,shot:2+Math.random()*2,flash:0};const bg=new T.Mesh(new T.PlaneGeometry(1,.16),new T.MeshBasicMaterial({color:0x000000,depthTest:false})),fg=new T.Mesh(new T.PlaneGeometry(1,.1).translate(.5,0,0),new T.MeshBasicMaterial({color:0xe0453a,depthTest:false}));
  fg.position.x=-.5;bg.renderOrder=10;fg.renderOrder=11;const br=new T.Group();br.add(bg,fg);br.scale.setScalar(b?3:1.4);world.add(br);m.bar=br;mons.push(m);return m;}
 function hurt(n){if(P.inv>0||P.down)return;sfx('hurt');if(G.rel.bulwark)n*=.75;P.hp-=n*NGM();num(P.x,P.y+2.6,P.z,'-'+n*NGM(),'#ff5a4a');shk=Math.max(shk,.3);P.inv=.8;}
+let runT=0;
+function trueEnding(){REC.win++;REC.ng=Math.max(REC.ng,ng+1);REC.legend=1;save();const q=PS[0],c0=new T.Color(LV[lv].sky);sfx('bossDie');
+ const fin=()=>{document.body.classList.remove('cr');sc.background.copy(c0);sc.fog.color.copy(c0);const m=Math.floor(runT/60),lg=G.wo.filter(k=>WP[k].leg).length;state='end';
+  ov('FIN','','Menu');$('ov').classList.add('side');$('ot').innerHTML='<span class="l2">FIN</span>';$('op').innerHTML='Tu as vaincu le Roi multicolore quatre fois. Tu es une <b>légende</b> du monde des cubes !<br><br>'+
+   '⏱ Temps de jeu : <b>'+m+' min</b><br>👾 Monstres vaincus : <b>'+kills+'</b><br>⚔ Armes légendaires : <b>'+lg+' / 8</b><br>💍 Reliques : <b>'+Object.keys(G.rel).length+' / 8</b><br>🧑 Héros : <b>'+(PS.length>1?PS.map(x=>CH[x.ch].n).join(', '):CH[ch].n)+'</b>'+(hard?'<br>☠ En Hardcore, sans jamais mourir !':'');
+  addM('♾','Continuer','Cycle '+(ng+2)+' : monstres ×'+2**(ng+1),'#8a4bc2',()=>{$('ov').style.display='none';state='play';ng++;vis=new Set();stash=null;load(0);cycleCine();},1);};
+ const rainbow=(t)=>{sc.background.setHSL((t*.08)%1,.55,.72);sc.fog.color.copy(sc.background);};
+ startCine({dur:15,story:1,cam:(p,t)=>{const a=t*.22,r=10+p*10;return [V3(q.x+Math.sin(a)*r,4+p*14,q.z+Math.cos(a)*r),V3(q.x,1.2,q.z)];},
+  upd:(dt,p,t)=>{if(t>4)rainbow(t);if(Math.random()<.7){const c=new T.Color().setHSL(Math.random(),.85,.6).getHex();burst(q.x+(Math.random()-.5)*20,1+Math.random()*6,q.z+(Math.random()-.5)*20,c,3);}if(t>4&&t<4.1){sfx('level');shk=.6;}},
+  text:t=>t<4.8?['LE ROI EST VAINCU POUR DE BON !','Quatre fois tu as traversé les mondes. Quatre fois tu as triomphé.']:t<9.8?['LES COULEURS SONT LIBRES','Les gardiens se rendorment pour toujours et le royaume des cubes brille à nouveau.']:t<14.7?['TU ES UNE LÉGENDE','Ton nom sera gravé sur chaque bloc du royaume.']:null,
+  onEnd:()=>{const B=['normal','green','blue','red','dragon','scorpion','archer','king'].map((k,i)=>'<div>'+LV.find(L=>L.boss.c===k).boss.n+' <span style="opacity:.7">· '+BEP[k]+'</span></div>').join('');
+   $('credI').innerHTML='<h2>Cube’s Fight 3D</h2><h3>Héros</h3>'+(PS.length>1?PS.map((x,i)=>'<div>J'+(i+1)+' · '+CH[x.ch].n+'</div>').join(''):'<div>'+CH[ch].n+'</div>')+
+    '<h3>Les gardiens vaincus</h3>'+B+'<h3>Les mondes</h3>'+LV.slice(0,8).map(L=>'<div>'+L.n+'</div>').join('')+'<h3>Imaginé par</h3><div>Toi, le créateur du jeu</div><h3>Programmé avec</h3><div>Claude</div><h3>Inspiré par</h3><div>Les jeux de blocs et les aventures « chop chop »</div><div class="fin">FIN</div><div style="height:30vh"></div>';
+   document.body.classList.add('cr');const cr=$('cred'),ci=$('credI');
+   startCine({dur:26,cam:(p,t)=>{const a=t*.12+3.3,r=20;return [V3(q.x+Math.sin(a)*r,18,q.z+Math.cos(a)*r),V3(q.x,1,q.z)];},
+    upd:(dt,p,t)=>{rainbow(t+15);const H=cr.clientHeight,h=ci.scrollHeight;ci.style.top=(H-(H+h-H*.55)*p)+'px';if(Math.random()<.3){const c=new T.Color().setHSL(Math.random(),.85,.6).getHex();burst(q.x+(Math.random()-.5)*24,1+Math.random()*5,q.z+(Math.random()-.5)*24,c,2);}},
+    onEnd:fin});}});}
 let CIN=null,pendIntro=false,storyNext=false;const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2,V3=(x,y,z)=>new T.Vector3(x,y,z);
 function folPos(){const q=PS[0]||P;return [V3(q.x,14,q.z+10),V3(q.x,.8,q.z-.5)];}
 function startCine(o){CIN=Object.assign({t:0,c0:cam.position.clone(),l0:folPos()[1]},o);state='cine';document.body.classList.add('cine');$('cineT').className=o.story?'story':'';$('ct1').textContent='';$('ct2').textContent='';CIN.camf=()=>{const p=Math.min(1,CIN.t/CIN.dur),r=CIN.cam(p,CIN.t);cam.position.copy(r[0]);cam.lookAt(r[1]);if(shk>0){cam.position.x+=(Math.random()-.5)*shk*.5;cam.position.y+=(Math.random()-.5)*shk*.5;}};}
@@ -412,7 +432,7 @@ function updSlime(m,dt){
  const rk=m.boss?null:BK[m.type]?m.type:m.type==='green'||m.type==='cactus'?'poison':m.type==='archer'||m.type==='skeleton'?'arrow':m.boss&&m.type==='red'?'burn':m.boss&&m.type==='blue'?'slow':null;
  if(rk&&m.shot<=0&&d<10){shoot(m,rk);m.shot=m.boss?2.8:m.type==='archer'||m.type==='skeleton'?2.5:4.5;}}
 function step(dt){
- if(pendIntro){pendIntro=false;if(storyNext){storyNext=false;storyCine(levelIntro);}else levelIntro();return;}
+ runT+=dt;if(pendIntro){pendIntro=false;if(storyNext){storyNext=false;storyCine(levelIntro);}else levelIntro();return;}
  if(boss&&!boss.dead&&!boss.intro&&PS.some(q=>!q.down&&Math.hypot(q.x-boss.x,q.z-boss.z)<15)){boss.intro=1;bossIntro(boss);return;}
  time+=dt;updLoot(dt);pollPads();for(const q of PS){P=q;stepP(dt);}P=PS[0];rage-=dt;updProps(dt);updFx2(dt);updHaz(dt);
  for(const m of mons){P=nearP(m.x,m.z);updSlime(m,dt);}P=PS[0];mons=mons.filter(m=>!m.dead);updAllies(dt);
@@ -434,7 +454,7 @@ function step(dt){
  if(mode==='def'||mode==='surv'){if(!mons.length&&(waveT-=dt)<=0)spawnWave();
   if(mode==='def'&&castle.hp<=0){state='end';ov('Château détruit','Tu as tenu '+(wave-1)+' vagues'+rec('def',wave-1),'Menu');return;}
   if(tmode&&(timeLeft-=dt)<=0){state='end';ov('Temps écoulé !','Tu as vaincu '+kills+' monstres en 90 secondes'+rec('tma',kills),'Menu');return;}}
- if(open){door.pane.rotation.y+=dt*2;if(PS.some(q=>!q.down&&q.hp>0&&Math.hypot(q.x-14,q.z+18)<1.8)){collectLoot();if(LV[lv].hub){if(stash)fromVillage();else if(vis.size)showDest();else go2(0);}else if(mode==='adv'&&lv!==7)showReward();else if(lv<7)load(lv+1);else if(mode==='adv'){endingCine(()=>{REC.win++;ng++;REC.ng=Math.max(REC.ng,ng);save();vis=new Set();stash=null;load(0);cycleCine();});}else{state='end';ov('Victoire !','Tu as vaincu tous les boss. Bravo !'+(mode==='adv'?' · Victoires : '+REC.win:''),'Rejouer');}}}
+ if(open){door.pane.rotation.y+=dt*2;if(PS.some(q=>!q.down&&q.hp>0&&Math.hypot(q.x-14,q.z+18)<1.8)){collectLoot();if(LV[lv].hub){if(stash)fromVillage();else if(vis.size)showDest();else go2(0);}else if(mode==='adv'&&lv!==7)showReward();else if(lv<7)load(lv+1);else if(mode==='adv'&&ng>=3){trueEnding();}else if(mode==='adv'){endingCine(()=>{REC.win++;ng++;REC.ng=Math.max(REC.ng,ng);save();vis=new Set();stash=null;load(0);cycleCine();});}else{state='end';ov('Victoire !','Tu as vaincu tous les boss. Bravo !'+(mode==='adv'?' · Victoires : '+REC.win:''),'Rejouer');}}}
  const allD=PS.every(q=>q.down||q.hp<=0);if(allD&&(mode==='surv'||hard)){state='end';ov('Fin de la partie',mode==='surv'?'Vagues : '+(wave-1)+' · monstres vaincus : '+kills+rec('surv',wave-1):'Tu es mort au niveau '+(lv+1)+'.','Menu');return;}
  if(allD){state='dead';deadT=1.6;coins=0;msg((PS.length>1?'Toute l’équipe est morte...':'Tu es mort...')+' tu perds tes pièces, retour au village',160);}
 }
@@ -485,7 +505,7 @@ function showMenu(){state='menu';ov('Cube’s Fight 3D','Un monde de blocs, des 
  const go=(m,o)=>()=>{o=o||{};mode=m;hard=!!o.h;tmode=!!o.t;start(o.c||0);};
  if(CFG.length>1)addM('👥','Équipe',CFG.map((c,i)=>'J'+(i+1)+' '+CH[c.ch].n).join(' · '),'#c04a8a',showCoop,1);
  else{addM(CH[ch].ic,CH[ch].n,'Changer de héros',hexc(CH[ch].bc),showChars);addM('👥','Multijoueur','2 à 4 joueurs','#c04a8a',()=>{if(CFG.length<2)CFG=[{ch,inp:'kb'},{ch:(ch+1)%4,inp:'kbR'}];showCoop();});}
- addM('⚔','Aventure','8 mondes, 8 boss'+(REC.win?' · victoires : '+REC.win:'')+(REC.ng?' · cycle '+(REC.ng+1):''),'#3fa34d',go('adv'),1);
+ addM('⚔','Aventure','8 mondes, 8 boss'+(REC.win?' · victoires : '+REC.win:'')+(REC.ng?' · cycle '+(REC.ng+1):'')+(REC.legend?' · 👑 Légende':''),'#3fa34d',go('adv'),1);
  addM('☠','Hardcore','Une seule vie','#8a2a2a',go('adv',{h:1}));
  addM('🏰','Défense','Protège le château'+(REC.def?' · record '+REC.def:''),'#4a6fd0',go('def'));
  addM('🔥','Survie','Vagues sans fin'+(REC.surv?' · record '+REC.surv:''),'#e0662a',go('surv'));
@@ -493,7 +513,7 @@ function showMenu(){state='menu';ov('Cube’s Fight 3D','Un monde de blocs, des 
  addM('👑','Boss Rush','Tous les boss','#8a4bc2',go('rush'));
  addM('🧪','Entraînement','999 pièces','#2f8f8f',go('adv',{c:999}));
  addM('❓','Commandes','','#7a6a58',showHelp,1);}
-function start(c){ng=0;storyNext=mode==='adv';Object.assign(G,{rel:{},shop:{},wpn:'w0',wo:['w0'],regen:false,pw:Array(12).fill(0),sp:0,blocks:10,dmg:0,maxHp:20,reach:0,bow:false,arrows:0,ally:0,burn:false,slow:false,poison:false});buildTeam();vis=new Set();coins=c;kills=0;wave=0;waveT=1.5;timeLeft=90;castle.hp=castle.max;stash=null;equip('w0');load(0);$('ov').style.display='none';state='play';}
+function start(c){ng=0;runT=0;storyNext=mode==='adv';Object.assign(G,{rel:{},shop:{},wpn:'w0',wo:['w0'],regen:false,pw:Array(12).fill(0),sp:0,blocks:10,dmg:0,maxHp:20,reach:0,bow:false,arrows:0,ally:0,burn:false,slow:false,poison:false});buildTeam();vis=new Set();coins=c;kills=0;wave=0;waveT=1.5;timeLeft=90;castle.hp=castle.max;stash=null;equip('w0');load(0);$('ov').style.display='none';state='play';}
 function spawnWave(){wave++;waveT=4;const n=Math.round(3+2*wave),TY=['normal','red','blue','green','violet','zombie','skeleton','creeper'];
  for(let k=0;k<n;k++){const e=addSlime(TY[Math.random()*8|0],k%2?30:-30,Math.random()*50-25,false);e.hp=e.max=e.hp*(1+wave*.12);e.y=topAt(e.x,e.z,9);}msg('Vague '+wave+' !',100);}
 const SH=[['pot','Potion de soin',12,1],['dmg','Épée +1 dégât',15,1],['hp','+1 point de vie max',8,1],['reach','Épée plus longue',20,1],['bow','Arc + 10 flèches (R)',25,0],['arr','10 flèches',10,1],['blk','10 blocs',5,1],['p0','Boule de feu',30,0],['p1','Nova de glace',40,0],['p2','Foudre',50,0],['sp','Puissance des pouvoirs +1',25,1],['p9','Lame ardente',30,0],['p10','Lame de givre',30,0],['p11','Lame venimeuse',35,0],['p3','Tourbillon',35,0],['p4','Charge',30,0],['p5','Séisme',45,0],['p6','Cri de guerre',40,0],['p7','Bouclier',35,0],['p8','Météore',60,0],['hp5','+5 PV max',35,1],['regen','Régénération',60,0],['blk5','50 blocs',20,1],['ally','Cube allié (max 5)',40,1]];
@@ -639,7 +659,7 @@ function musTick(){if(!AC||MUTE)return;const playing=state==='play'||state==='sh
 setInterval(musTick,60);
 addEventListener('pointerdown',()=>{if(state==='cine'&&CIN&&CIN.t>.5)endCine();});
 let last=performance.now();
-function loop(t){requestAnimationFrame(loop);document.body.classList.toggle('inmenu',state==='menu');const dt=Math.min(.05,(t-last)/1000);last=t;
+function loop(t){requestAnimationFrame(loop);document.body.classList.toggle('inmenu',state==='menu'||state==='end');const dt=Math.min(.05,(t-last)/1000);last=t;
  if(state==='play'){if(hs>0)hs-=dt;else step(dt);}else if(state==='cine'&&CIN)cineStep(dt);else if(state==='menu'){time+=dt;P.g.rotation.y+=dt*.6;const w=Math.sin(time*2.2)*.12;P.g.arm.rotation.x=-.35+w;P.g.larm.rotation.x=-w;P.g.position.set(P.x,P.y+Math.abs(Math.sin(time*2.2))*.05,P.z);P.g.visible=true;P.g.scale.set(1,1,1);P.g.rotation.x=P.g.rotation.z=0;}else if(state==='dead'&&(deadT-=dt)<=0){if(mode==='def')for(const q of PS)Object.assign(q,{x:-16+q.i,z:16,hp:MH(q),inv:2,down:false,st:{burn:0,poison:0,slow:0}});else{stash=null;load(mode==='adv'?8:lv);}state='play';}
  if(fpv&&state==='play'){const s=Math.sin(cy),c=Math.cos(cy);cam.position.set(P.x+s*.15,P.y+1.8,P.z+c*.15);const k=Math.cos(cp);cam.lookAt(P.x+s*5*k,P.y+1.8+Math.sin(cp)*5,P.z+c*5*k);}else if(state==='cine'&&CIN){CIN.camf();}else if(state==='menu'){const wd=innerWidth>700,ox=wd?-1.9:0,tg=new T.Vector3(P.x+ox,P.y+(wd?3.4:4),P.z+(wd?6.6:7.6));if(cam.position.distanceTo(tg)>4)cam.position.copy(tg);else cam.position.lerp(tg,.08);cam.lookAt(P.x+ox,P.y+(wd?1:-.2),P.z);}else{{const A=PS.filter(q=>!q.down),B=A.length?A:(PS.length?PS:[P]);let cx=0,cz=0,sp=0;for(const q of B){cx+=q.x;cz+=q.z;}cx/=B.length;cz/=B.length;for(const q of B)sp=Math.max(sp,Math.hypot(q.x-cx,q.z-cz));sp=Math.min(sp,14);cam.position.lerp(new T.Vector3(cx,14+sp*.9,cz+10+sp*.6),.1);cam.lookAt(cx,.8,cz-.5);}if(shk>0){cam.position.x+=(Math.random()-.5)*shk*.5;cam.position.y+=(Math.random()-.5)*shk*.5;shk=Math.max(0,shk-dt*2.5);}}hud();R.render(sc,cam);}
 PS=[P];Object.assign(P,{i:0,ch,inp:'kb',k:keys});skin(CH[ch]);bladeOf(P.g);load(0);showMenu();requestAnimationFrame(loop);setMute(MUTE);
