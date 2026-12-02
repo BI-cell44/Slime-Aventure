@@ -305,9 +305,10 @@ function load(n){
  for(const q of PS){const x=(D?DG.sx:-16)+(q.i%2)*1.4,z=(D?DG.sz:16)-(q.i>>1)*1.4;world.add(q.g);q.g.rotation.set(0,0,0);Object.assign(q,{x,z,y:L.void?topAt(x,z,5):0,vy:0,hp:MH(q),inv:0,roll:0,rcd:0,spin:0,down:false,rev:0,safe:null,st:{burn:0,poison:0,slow:0}});}
  spawnPets();drawMM();msg(D?'Donjon : '+L.n:L.n,150);sfx('level');autosave();}
 function addSlime(type,x,z,b){const g=mkSlime(type,b);g.position.set(x,0,z);world.add(g);
- const hp=(b?LV[lv].boss.hp:HP[type])*NGM(),m={g,type,boss:b,sz:b?3:1,x,z,y:0,vy:0,vx:0,vz:0,hp,max:hp,st:{burn:0,poison:0,slow:0},wait:Math.random()*1.5,shot:2+Math.random()*2,flash:0};const bg=new T.Mesh(new T.PlaneGeometry(1,.16),new T.MeshBasicMaterial({color:0x000000,depthTest:false})),fg=new T.Mesh(new T.PlaneGeometry(1,.1).translate(.5,0,0),new T.MeshBasicMaterial({color:0xe0453a,depthTest:false}));
+ const hp=(b?LV[lv].boss.hp:HP[type])*NGM()*MPOW,m={g,type,boss:b,sz:b?3:1,x,z,y:0,vy:0,vx:0,vz:0,hp,max:hp,st:{burn:0,poison:0,slow:0},wait:Math.random()*1.5,shot:2+Math.random()*2,flash:0};const bg=new T.Mesh(new T.PlaneGeometry(1,.16),new T.MeshBasicMaterial({color:0x000000,depthTest:false})),fg=new T.Mesh(new T.PlaneGeometry(1,.1).translate(.5,0,0),new T.MeshBasicMaterial({color:0xe0453a,depthTest:false}));
  fg.position.x=-.5;bg.renderOrder=10;fg.renderOrder=11;const br=new T.Group();br.add(bg,fg);br.scale.setScalar(b?3:1.4);world.add(br);m.bar=br;mons.push(m);return m;}
-function hurt(n){if(P.inv>0||P.down)return;sfx('hurt');if(G.rel.bulwark)n*=.75;P.hp-=n*NGM();num(P.x,P.y+2.6,P.z,'-'+n*NGM(),'#ff5a4a');shk=Math.max(shk,.3);P.inv=.8;}
+const MPOW=1.1;
+function hurt(n){n*=MPOW;if(P.inv>0||P.down)return;sfx('hurt');if(G.rel.bulwark)n*=.75;P.hp-=n*NGM();num(P.x,P.y+2.6,P.z,'-'+Math.round(n*NGM()*10)/10,'#ff5a4a');shk=Math.max(shk,.3);P.inv=.8;}
 let DUNG=false,DG=null,ENT=null,DX=14,DZ=-18;
 const GEM={normal:[0x3fd16a,'Gemme de la forêt'],green:[0x2fd1b0,'Gemme du marais'],blue:[0x7fd8ff,'Gemme de glace'],red:[0xff5a2a,'Gemme de lave'],dragon:[0xb08aff,'Gemme du ciel'],scorpion:[0xffc94a,'Gemme des sables'],archer:[0xf0f0ff,'Gemme de la forteresse']};
 function mkGem(c){const m=new T.Mesh(new T.OctahedronGeometry(.42),new T.MeshToonMaterial({color:c,emissive:c,emissiveIntensity:.4}));return m;}
