@@ -14,6 +14,14 @@ Steve, Chevalier, Ninja, Archère, Barbare, Voleuse, Robot et Mage, chacun avec 
 
 Chaque monde cache l’entrée d’un donjon, scellée tant qu’il reste des monstres dans le monde. Chaque donjon a son propre plan et ses propres salles, parmi 16 types (pics, scies, rochers roulants, mines, pendules, geysers, gouffres, lance-flammes, labyrinthe, champion, éboulements, barre de feu, tourelles, dalles de lave ou de poison, salle qui se referme) ; une même salle n’apparaît jamais plus de deux fois. Le boss attend au bout et n’attaque que dans son arène. La vraie fin arrive en battant le Roi multicolore au cycle 2. Chaque boss vaincu donne une gemme ; avec quatre gemmes, une clé ouvre la porte du château sombre.
 
+## Compagnons
+
+Un loup (mord les monstres), un hibou (lance des plumes magiques et ramasse les pièces) ou un slime apprivoisé (soigne petit à petit) suit chaque joueur.
+
+## Sauvegarde
+
+L’Aventure se sauvegarde automatiquement dans le navigateur (à chaque monde, achat, butin et toutes les 20 secondes). Le bouton « Continuer la partie » du menu la reprend.
+
 ## Modes
 
 Aventure, Hardcore, Défense du château, Survie, Contre-la-montre, Boss Rush, Entraînement, et multijoueur local de 2 à 4 joueurs (clavier et manettes).
