@@ -535,7 +535,7 @@ function bossAttack(m,a){sfx('roar');const ang=Math.atan2(P.x-m.x,P.z-m.z),R=m.r
  else if(a==='charge'||a==='dive'){teleLine(m.x,m.z,ang,16,2.6,.8/R,()=>{if(!m.dead)m.dash={vx:Math.sin(ang)*26,vz:Math.cos(ang)*26,t:.6,hit:false};});m.busy=1.6;}
  else if(a==='sting'){const x=m.x+Math.sin(ang)*3,z=m.z+Math.cos(ang)*3;tele(x,z,2.3,.6/R,()=>{eachP(()=>{if(inZ(x,z,2.3)){hurt(3);P.st.poison=DUR.poison;}});burst(x,.5,z,0x7fd13b,8);});m.busy=.9;}
  else if(a==='volley'){for(let rr=0;rr<3;rr++)dl.push({t:rr*.35,fn:()=>{if(m.dead)return;const an=Math.atan2(P.x-m.x,P.z-m.z);for(let i=0;i<5;i++)shootDir(m,'arrow',an-.5+.25*i,11);}});m.busy=1.2;}}
-function bossAI(m,dt,gy,d){if(DG&&!m.jump&&!m.dash&&!PS.some(p=>!p.down&&p.hp>0&&inRoom(DG.rooms[DG.rooms.length-1],p.x,p.z,-.3))){m.acd=Math.max(m.acd??0,1.5);m.vx=m.vz=0;return true;}if(!m.rage&&m.hp<m.max/2){m.rage=1;m.sz=3.4;msg(LV[lv].boss.n+' est enragé !',90);shk=.5;}
+function bossAI(m,dt,gy,d){if(DG&&!m.intro&&!m.jump&&!m.dash&&!PS.some(p=>!p.down&&p.hp>0&&inRoom(DG.rooms[DG.rooms.length-1],p.x,p.z,-.3))){m.acd=Math.max(m.acd??0,1.5);m.vx=m.vz=0;return true;}if(!m.rage&&m.hp<m.max/2){m.rage=1;m.sz=3.4;msg(LV[lv].boss.n+' est enragé !',90);shk=.5;}
  if(m.jump){const j=m.jump;j.t+=dt;const p=Math.min(1,j.t/j.d);m.x=j.x0+(j.x1-j.x0)*p;m.z=j.z0+(j.z1-j.z0)*p;m.y=j.y0+(topAt(j.x1,j.z1,9)-j.y0)*p+Math.sin(p*Math.PI)*7;if(p>=1){m.jump=null;m.y=topAt(m.x,m.z,9);}return true;}
  if(m.dash){const k=m.dash;k.t-=dt;{const nx=clamp(m.x+k.vx*dt,-30,30),nz=clamp(m.z+k.vz*dt,-30,30);if(FLY[m.type]||!blocked(nx,nz,m.y)){m.x=nx;m.z=nz;}else{k.t=0;shk=Math.max(shk,.4);burst(m.x,1,m.z,0xb0b0b0,8);}}if(Math.random()<.5)burst(m.x,.3,m.z,0xd8c8a0,1);eachP(()=>{if(!(k.h||(k.h=new Set())).has(P)&&Math.hypot(P.x-m.x,P.z-m.z)<2.4&&Math.abs(P.y-m.y)<2.5){k.h.add(P);hurt(3);}});if(k.t<=0)m.dash=null;return true;}
  if(m.busy>0){m.busy-=dt;return true;}
@@ -565,7 +565,7 @@ function updSlime(m,dt){
  const lock=m.boss&&bossAI(m,dt,gy,d);if(m.dead)return;
  if(!lock){
  if(m.y<=gy&&m.vy<=0){m.y=gy;m.vx=m.vz=0;m.wait-=dt;
-  if(m.wait<=0){let ax=dx/d,az=dz/d;if(mode==='def'&&d>8){const c=Math.hypot(m.x,m.z)||1;ax=-m.x/c;az=-m.z/c;}else if(d>16&&mode!=='surv'&&mode!=='def'){const a=Math.random()*6.28;ax=Math.cos(a);az=Math.sin(a);}
+  if(m.wait<=0){let ax=dx/d,az=dz/d;if(mode==='def'&&d>8){const c=Math.hypot(m.x,m.z)||1;ax=-m.x/c;az=-m.z/c;}else if(d>16&&mode!=='surv'&&mode!=='def'&&!(m.boss&&m.intro)){const a=Math.random()*6.28;ax=Math.cos(a);az=Math.sin(a);}
    const sp=(m.boss?5:3.2)*(SPD[m.type]??1)*(m.st.slow>0?.5:1);m.vx=ax*sp;m.vz=az*sp;m.vy=(m.boss?11:8)*(m.type==='cactus'?.3:1);m.y=gy+.01;m.wait=(m.boss?1.2:.8)+Math.random()*.6;}
  }else{m.vy-=24*dt;m.y+=m.vy*dt;if(m.y<=gy){m.y=gy;m.vy=0;}}
  if(FLY[m.type]){const f=d<18?(m.boss?4:2.6)*(m.st.slow>0?.5:1)/d:0;m.vx=dx*f;m.vz=dz*f;m.vy=0;m.y=gy;}
