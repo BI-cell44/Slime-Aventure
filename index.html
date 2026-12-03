@@ -485,8 +485,13 @@ function makeRoom(L){const rr=rngOf(lv*53+ng*11+1),kinds=['start',...shuf(['aren
   buildShop('rm'+lv+'_'+ROOM+'_'+ng,SH.map(x=>x[0]).filter(i=>i!=='ally'||G.ally<5),[[cx-1.3,cz+1.4],[cx+1.3,cz+1.4]]);}
  if(kind==='ambush'){RM.bars=[];for(const k2 of RM.path){const x=((k2/64)|0)-31.5,z=(k2%64)-31.5;if((x>-27&&x<-24)||(x>23&&x<26))RM.bars.push({c:k2,x,z,m:null});}}}
 function roomSpawns(L){const M=L.mon,k=RM.kind,sp=(n,f)=>{for(let i=0;i<n;i++){const[x,z]=RM.free(),e=addSlime(M[(i+ROOM)%M.length],x,z,false);e.y=0;if(f)f(e);}};
- const n={start:2,arena:7,ambush:0,treasure:3,merchant:1,campfire:0,shrine:2,elite:2,gate:4}[k];sp(n);
+ const n={start:4,arena:14,ambush:0,treasure:6,merchant:2,campfire:0,shrine:4,elite:4,gate:8}[k];sp(n);
  if(k==='elite'){const cm=M.filter(t=>t!=='creeper'),e=addSlime(cm[ROOM%cm.length],RM.cx,RM.cz,false);e.y=0;e.sz=2.2;e.hp=e.max=Math.max(45,e.hp*7);}
+ {const BC=[[0x8b5a2b,0x5fa04a],[0x6a6a5a,0x4a6a3a],[0xbfe6ff,0xffffff],[0x3a2a2a,0x5a3a3a],[0xf4f8ff,0xffffff],[0xd9a86a,0xe8c080],[0x8a8a8a,0xa0a0a0],[0x4f4566,0x6a5a80]][lv],blk=(x,z,h,ore)=>{const g=new T.Group(),a=bx(1,1,1,ore?0x7a7a80:BC[0]),t=bx(1.02,.12,1.02,ore?0x8a8a90:BC[1]);a.position.y=.5;t.position.y=.95;g.add(a,t);
+   if(ore)for(let q=0;q<4;q++){const o=bx(.2,.2,.04,0xffd23a);const f=q%2?1:-1;o.position.set(q<2?f*.25:.51*f,.35+q*.12,q<2?.51:f*.2);if(q>=2)o.rotation.y=Math.PI/2;g.add(o);}
+   outl(g);g.position.set(x,h-1,z);world.add(g);PL.push({x0:x-.5,x1:x+.5,z0:z-.5,z1:z+.5,h,blk:g,ore,col:ore?0xffd23a:BC[0]});};
+  const nc=3+(Math.random()*3|0);for(let c=0;c<nc;c++){const[x0,z0]=RM.free(),X=Math.floor(x0)+.5,Z=Math.floor(z0)+.5,sz=2+(Math.random()*4|0);
+   for(let b=0;b<sz;b++){const x=X+(b%3)-1,z=Z+((b/3)|0);if(th(x,z)||hzAt(x,z)||RM.path.has(Math.floor(x+32)*64+Math.floor(z+32)))continue;const ore=Math.random()<.2;blk(x,z,1,ore);if(Math.random()<.35)blk(x,z,2,false);}}}
  for(let i=0;i<(k==='arena'||k==='treasure'?4:2);i++){const[x,z]=RM.free(),c=bx(.9,.9,.9,0xb5854a),s2=bx(.95,.15,.95,0x7a5226),g=new T.Group();c.position.y=s2.position.y=.45;g.add(c,s2);outl(g);g.position.set(x,0,z);world.add(g);cr.push({g,x,z});}}
 function ambushBars(cl){for(const b of RM.bars){TH[b.c]=cl?6:0;if(cl&&!b.m){b.m=bx(1,2.6,.3,0x3a3a44);b.m.add(bx(.3,2.6,1,0x3a3a44));b.m.position.set(b.x,1.3,b.z);world.add(b.m);}else if(!cl&&b.m){world.remove(b.m);burst(b.x,1,b.z,0x8a8a9a,4);b.m=null;}}}
 function nextRoom(){collectLoot();ROOM++;G.rck=G.rck||{};G.rck[lv]=Math.max(G.rck[lv]||0,ROOM);const f=$('fade');f.classList.add('on');setTimeout(()=>f.classList.remove('on'),60);sfx('level');load(lv);}
@@ -498,7 +503,7 @@ function updRoom(dt){const R=RM,near=(x,z,d)=>PS.find(q=>!q.down&&q.hp>0&&Math.h
  if(R.chest&&!R.used.chest&&near(R.cx,R.cz,1.9)){R.used.chest=1;R.chest.l.rotation.x=-1.2;sfx('buy');drop(R.cx,R.cz,1,30+lv*5);burst(R.cx,1.5,R.cz,0xffd23a,20);const fr=Object.keys(REL).filter(k=>!G.rel[k]);
    if(fr.length&&Math.random()<.35){const id=fr[Math.random()*fr.length|0],g=lootFx(0xb57aff),ic=txSprite(REL[id][0],'100px sans-serif','emoji',128,128);ic.scale.set(1.3,1.3,1);ic.position.y=1.5;g.add(ic);g.ic=ic;g.position.set(R.cx+2,0,R.cz);world.add(g);LOOT.push({g,k:'r',id,x:R.cx+2,z:R.cz,y:0});msg('Le coffre contenait une relique !',100);}else msg('Coffre au trésor !',80);}
  if(R.kind==='ambush'){const L2=R.lock;if(L2.st===0&&PS.every(q=>q.down||q.x>-21)&&PS.some(q=>!q.down&&q.x>-18)){L2.st=1;L2.w=0;ambushBars(true);sfx('roar');shk=.5;msg('Embuscade ! Bats les deux vagues de monstres !',120);}
-  if(L2.st===1&&!mons.some(m=>m.amb&&!m.dead)){if(L2.w<2){L2.w++;const M=LV[lv].mon;for(let i=0;i<5;i++){const[x,z]=R.free(),e=addSlime(M[(i+L2.w)%M.length],x,z,false);e.y=0;e.amb=1;burst(x,1,z,0x8a4bc2,8);}msg('Vague '+L2.w+' / 2 !',70);}else{L2.st=2;ambushBars(false);sfx('level');msg('Embuscade repoussée ! La sortie est libre.',100);}}}
+  if(L2.st===1&&!mons.some(m=>m.amb&&!m.dead)){if(L2.w<2){L2.w++;const M=LV[lv].mon;for(let i=0;i<10;i++){const[x,z]=R.free(),e=addSlime(M[(i+L2.w)%M.length],x,z,false);e.y=0;e.amb=1;burst(x,1,z,0x8a4bc2,8);}msg('Vague '+L2.w+' / 2 !',70);}else{L2.st=2;ambushBars(false);sfx('level');msg('Embuscade repoussée ! La sortie est libre.',100);}}}
  return false;}
 let runT=0;
 function trueEnding(){REC.win++;REC.ng=Math.max(REC.ng,ng+1);REC.legend=1;save();const q=PS[0],c0=new T.Color(LV[lv].sky);sfx('bossDie');
@@ -613,7 +618,7 @@ function swing(){sfx('swing');const fx=Math.sin(P.ry),fz=Math.cos(P.ry),W=Wn(),c
   if(d<2.6*W.r+G.reach*.8&&(dx*fx+dz*fz)/(d||1)>cone&&Math.abs(c.g.position.y-P.y)<2){c.dead=true;hc=true;world.remove(c.g);drop(c.x,c.z,c.g.position.y,10);msg('+10 pièces !',50);}}
  for(const o of OB){if(o.dead)continue;const dx=o.x-P.x,dz=o.z-P.z,d=Math.hypot(dx,dz);if(d<2.2*W.r+.5+o.r&&(dx*fx+dz*fz)/(d||1)>cone&&Math.abs(o.y-P.y)<2.5){hc=true;hitProp(o,W.d>=6?2:1);}}
  if(!hc&&!mons.some(m=>Math.hypot(m.x-P.x,m.z-P.z)<3.2)){let bp=null,bd=2.4;for(const p of PL){if(!p.blk)continue;const dx=(p.x0+p.x1)/2-P.x,dz=(p.z0+p.z1)/2-P.z,d=Math.hypot(dx,dz);if((d<bd-.001||(bp&&Math.abs(d-bd)<.001&&p.h>bp.h))&&(dx*fx+dz*fz)/(d||1)>.3&&p.h-1<=P.y+1.2){bd=d;bp=p;}}
-  if(bp){G.blocks++;world.remove(bp.blk);PL.splice(PL.indexOf(bp),1);}else breakT(fx,fz);}
+  if(bp){G.blocks++;world.remove(bp.blk);PL.splice(PL.indexOf(bp),1);sfx('chop');burst((bp.x0+bp.x1)/2,bp.h-.5,(bp.z0+bp.z1)/2,bp.col||0x8b5a2b,6);if(bp.ore){drop((bp.x0+bp.x1)/2,(bp.z0+bp.z1)/2,bp.h-1,4);msg('Bloc d’or ! +4 pièces',50);}}else breakT(fx,fz);}
  for(const m of mons){const dx=m.x-P.x,dz=m.z-P.z,d=Math.hypot(dx,dz)||1;
   if(d<3*W.r+G.reach*.8+(m.boss?1.5:0)&&(dx*fx+dz*fz)/d>cone){dmgM(m,(W.d+G.dmg+CH[P.ch].dm)*(rage>0?2:1),rage>0?'#ff8a3a':'#fff');P.fur=Math.min(100,(P.fur||0)+5*(G.rel.ember?2:1));hs=Math.max(hs,.045);shk=Math.max(shk,.12);{const en=P.ench&&P.ench.t>0?P.ench.k:null;if(G.burn||W.fire||en==='burn')m.st.burn=7;if(G.poison||W.poi||en==='poison')m.st.poison=10;if(G.slow||W.ice||en==='slow')m.st.slow=3;if(W.vamp)P.hp=Math.min(MH(),P.hp+1);}if(!m.boss){const kb=1.2*(W.kb||1);pushM(m,dx/d*kb,dz/d*kb);}if(m.hp<=0)kill(m);}}}
 function updSlime(m,dt){
@@ -767,7 +772,7 @@ function makeHills(){if(LV[lv].hub)return;const ph=[Math.random()*6,Math.random(
  TM=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mat(0xffffff),n);TM.frustumCulled=false;TS=new Int32Array(16384);const m4=new T.Matrix4(),dc=new T.Color(0x8b5a2b),gc=new T.Color(LV[lv].gr);let s=0;
  for(let i=0;i<64;i++)for(let j=0;j<64;j++){const h=TH[i*64+j];for(let k=0;k<h;k++){m4.setPosition(i-31.5,k+.5,j-31.5);TM.setMatrixAt(s,m4);TM.setColorAt(s,k===h-1?gc:dc);TS[(i*64+j)*4+k]=s++;}}
  world.add(TM);}
-function breakT(fx,fz){if(DG)return;for(const d of[1,1.7,2.3]){const i=Math.floor(P.x+fx*d+32),j=Math.floor(P.z+fz*d+32);if(i<0||j<0||i>63||j>63)continue;const c=i*64+j,h=TH[c];
+function breakT(fx,fz){if(DG||RM)return;for(const d of[1,1.7,2.3]){const i=Math.floor(P.x+fx*d+32),j=Math.floor(P.z+fz*d+32);if(i<0||j<0||i>63||j>63)continue;const c=i*64+j,h=TH[c];
   if(h>0){TM.setMatrixAt(TS[c*4+h-1],ZM);if(h>1)TM.setColorAt(TS[c*4+h-2],new T.Color(LV[lv].gr));TM.instanceMatrix.needsUpdate=true;TM.instanceColor.needsUpdate=true;TH[c]=h-1;G.blocks++;return;}}}
 function colTop(x,z){let t=th(x,z);for(const p of PL)if(x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1&&p.h>t)t=p.h;return t;}
 function placeBlock(){if(state!=='play')return;if(G.blocks<=0){msg('Plus de blocs ! Achète-en à la boutique',70);return;}
