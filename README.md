@@ -26,6 +26,8 @@ L’Aventure se sauvegarde automatiquement dans le navigateur (à chaque monde, 
 
 Aventure, Hardcore, Défense du château, Survie, Contre-la-montre, Boss Rush, Entraînement, et multijoueur local de 2 à 4 joueurs (clavier et manettes).
 
+Dans le menu principal, le bouton **🎮 Contrôles** permet de choisir le mode de jeu : Automatique, Clavier, Manette ou Écran tactile. Le choix est mémorisé, et les menus se pilotent aussi à la manette (stick pour choisir, A pour valider, B pour revenir).
+
 ## Commandes (clavier)
 
 - ZQSD / WASD : se déplacer · Espace : sauter · J / K : attaquer
