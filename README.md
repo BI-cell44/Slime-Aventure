@@ -28,11 +28,20 @@ Aventure, Hardcore, Défense du château, Survie, Contre-la-montre, Boss Rush, E
 
 Dans le menu principal, le bouton **🎮 Contrôles** permet de choisir le mode de jeu : Automatique, Clavier, Manette ou Écran tactile. Le choix est mémorisé, et les menus se pilotent aussi à la manette (stick pour choisir, A pour valider, B pour revenir).
 
+## Nouveautés
+
+- **Combat** : combos (plus de pièces), parade au bon moment (C, 🛡 ou roulade) qui renvoie les tirs et étourdit, coups critiques avec ralenti, monstres élites (rapide, explosif, bouclier, invisible).
+- **Mondes** : 3 nouveaux mondes (banquise glissante, cité engloutie, îles flottantes) avec leurs boss, météo (pluie qui refroidit la lave, orage, brouillard, neige), cycle jour/nuit, musique propre à chaque monde.
+- **Progression** : forge pour fondre 2 armes, compagnons qui évoluent, bestiaire, quêtes du vieux sage, montures (cheval, slime géant · G / 🐴).
+- **Village** : pêche, tir à l'arc, course de slimes.
+- **Modes** : défi du jour, versus en multijoueur, boss toutes les 5 vagues en survie, 11 boss en Boss Rush.
+
 ## Commandes (clavier)
 
 - ZQSD / WASD : se déplacer · Espace : sauter · J / K : attaquer
 - Maj / L : roulade · 1 / 2 / 3 : pouvoirs · X : furie
 - R : arc · B : poser un bloc · E : village / boutique
+- C : parade · G : monture
 - V : caméra · M : son · Échap : pause
 
 Sur téléphone : joystick à gauche, boutons à droite.
